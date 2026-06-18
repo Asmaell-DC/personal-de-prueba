@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoja de Personaje - Naruto RP: Shadow Legends</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+    --bg-dark: #0d0d0d;
+    --bg-card: #1a1a1a;
+    --bg-input: #242424;
+    --bg-hover: #2a2a2a;
+    --border: #333333;
+    --border-accent: #444444;
+    --text-primary: #e0e0e0;
+    --text-secondary: #999999;
+    --text-muted: #666666;
+    --accent-red: #8b0000;
+    --accent-red-light: #b22222;
+    --accent-gold: #8b6914;
+    --accent-gold-light: #a67c00;
+    --accent-blue: #1a3a5c;
+    --accent-blue-light: #2a5a8c;
+    --success: #2e7d32;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Serif', Georgia, serif;
+    background: var(--bg-dark);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text-primary);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: 0 0 60px rgba(0,0,0,0.8);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+}
+
+.header {
+    background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
+    color: var(--text-primary);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 2px solid var(--accent-red);
+    position: relative;
+    z-index: 1;
+}
+
+.header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2em;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.header .subtitle {
+    font-size: 0.95em;
+    color: var(--text-secondary);
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.content {
+    padding: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.section {
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: rgba(255,255,255,0.02);
+    overflow: hidden;
+}
+
+.section-header {
+    background: linear-gradient(90deg, #1a1a1a 0%, #242424 100%);
+    color: var(--text-primary);
+    padding: 10px 18px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    border-left: 3px solid var(--accent-red);
+}
+
+.section-header .icon {
+    font-size: 1.1em;
+    color: var(--accent-red-light);
+}
+
+.section-body {
+    padding: 18px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.grid-6 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+
+.field {
+    margin-bottom: 10px;
+}
+
+.field label {
+    display: block;
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.field input, .field textarea, .field select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg-input);
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 0.9em;
+    color: var(--text-primary);
+    transition: all 0.2s;
+}
+
+.field input:focus, .field textarea:focus, .field select:focus {
+    outline: none;
+    border-color: var(--accent-red-light);
+    box-shadow: 0 0 0 2px rgba(178,34,34,0.15);
+    background: var(--bg-hover);
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 55px;
+}
+
+.stat-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 8px;
+    text-align: center;
+    position: relative;
+    transition: border-color 0.2s;
+}
+
+.stat-box:hover {
+    border-color: var(--border-accent);
+}
+
+.stat-box .stat-name {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-size: 0.8em;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.stat-box input.stat-value {
+    width: 55px;
+    height: 42px;
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: 700;
+    border: 1px solid var(--border-accent);
+    border-radius: 3px;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    margin: 0 auto 6px;
+    display: block;
+}
+
+.stat-box .stat-mod {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.stat-box .stat-mod input {
+    width: 45px;
+    text-align: center;
+    padding: 3px;
+    font-size: 0.85em;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg-dark);
+    color: var(--accent-gold-light);
+    font-weight: 700;
+}
+
+.stat-box .stat-save {
+    margin-top: 8px;
+    font-size: 0.75em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: var(--text-muted);
+}
+
+.stat-box .stat-save input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: var(--accent-red);
+}
+
+.combat-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px;
+    text-align: center;
+    transition: border-color 0.2s;
+}
+
+.combat-box:hover {
+    border-color: var(--border-accent);
+}
+
+.combat-box .combat-label {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.combat-box input {
+    width: 70px;
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: 700;
+    padding: 6px;
+    border: 1px solid var(--border-accent);
+    border-radius: 3px;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+}
+
+.chakra-section {
+    background: linear-gradient(145deg, #0d1b2a 0%, #1a3a5c 100%);
+    border: 1px solid var(--accent-blue-light);
+    border-radius: 4px;
+    padding: 15px;
+    text-align: center;
+    grid-column: span 2;
+}
+
+.chakra-section .chakra-label {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: #7eb8da;
+    font-size: 0.95em;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.chakra-section input {
+    width: 90px;
+    text-align: center;
+    font-size: 1.4em;
+    font-weight: 700;
+    padding: 8px;
+    border: 1px solid var(--accent-blue-light);
+    border-radius: 3px;
+    background: var(--bg-dark);
+    color: #7eb8da;
+    margin: 0 5px;
+}
+
+.skill-row {
+    display: grid;
+    grid-template-columns: 30px 1fr 70px 70px;
+    gap: 8px;
+    align-items: center;
+    padding: 5px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.15s;
+}
+
+.skill-row:hover {
+    background: rgba(255,255,255,0.03);
+}
+
+.skill-row:last-child {
+    border-bottom: none;
+}
+
+.skill-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent-red);
+    justify-self: center;
+    cursor: pointer;
+}
+
+.skill-row .skill-name {
+    font-weight: 600;
+    font-size: 0.85em;
+    color: var(--text-primary);
+}
+
+.skill-row .skill-stat {
+    font-size: 0.75em;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.skill-row input.skill-total {
+    width: 60px;
+    text-align: center;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 0.85em;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.skill-row input.skill-total.readonly {
+    background: var(--bg-input);
+    color: var(--accent-gold-light);
+    border-color: var(--border-accent);
+}
+
+.table-jutsu {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+}
+
+.table-jutsu th {
+    background: var(--bg-input);
+    color: var(--text-secondary);
+    padding: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid var(--border);
+    font-weight: 700;
+}
+
+.table-jutsu td {
+    padding: 6px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.01);
+}
+
+.table-jutsu td input {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 0.85em;
+    color: var(--text-primary);
+    transition: all 0.2s;
+}
+
+.table-jutsu td input:focus {
+    background: var(--bg-input);
+    border-color: var(--accent-red-light);
+    border-radius: 3px;
+    outline: none;
+}
+
+.dote-row {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 7px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.dote-row:last-child {
+    border-bottom: none;
+}
+
+.dote-row .dote-level {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: var(--accent-red-light);
+    font-size: 0.8em;
+    letter-spacing: 1px;
+}
+
+.dote-row input {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-family: 'Noto Serif', Georgia, serif;
+    font-size: 0.85em;
+    width: 100%;
+}
+
+.dote-row input:focus {
+    border-color: var(--accent-red-light);
+    outline: none;
+    background: var(--bg-hover);
+}
+
+.trait-list {
+    list-style: none;
+}
+
+.trait-list li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 5px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.06);
+}
+
+.trait-list li:last-child {
+    border-bottom: none;
+}
+
+.trait-list li input.trait-name {
+    width: 180px;
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.85em;
+}
+
+.trait-list li input.trait-desc {
+    flex: 1;
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-size: 0.85em;
+}
+
+.trait-list li input:focus {
+    border-color: var(--accent-red-light);
+    outline: none;
+    background: var(--bg-hover);
+}
+
+.footer-note {
+    text-align: center;
+    padding: 15px;
+    font-size: 0.75em;
+    color: var(--text-muted);
+    font-style: italic;
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+}
+
+.bonus-display {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 6px 12px;
+    font-size: 0.8em;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.bonus-display span {
+    color: var(--accent-gold-light);
+    font-weight: 700;
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+    .container {
+        box-shadow: none;
+        border: 1px solid #333;
+    }
+    input, textarea, select {
+        border: 1px solid #555 !important;
+        background: #f5f5f5 !important;
+        color: #000 !important;
+    }
+    .section-header {
+        background: #ddd !important;
+        color: #000 !important;
+        border-left: 3px solid #8b0000;
+    }
+}
+
+@media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4, .grid-6 {
+        grid-template-columns: 1fr;
+    }
+    .chakra-section {
+        grid-column: span 1;
+    }
+    .skill-row {
+        grid-template-columns: 30px 1fr 55px 55px;
+    }
+    .header h1 {
+        font-size: 1.3em;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>NARUTO RP: SHADOW LEGENDS</h1>
+        <div class="subtitle">Hoja de Personaje</div>
+    </div>
+
+    <div class="content">
+
+        <!-- SECCIÓN 1: INFORMACIÓN DEL PERSONAJE -->
+        <div class="section">
+            <div class="section-header">
+                <span class="icon">◈</span>
+                <span>1. INFORMACIÓN DEL PERSONAJE</span>
+            </div>
+            <div class="section-body">
+                <div class="grid-3">
+                    <div class="field">
+                        <label>Nombre del Personaje</label>
+                        <input type="text" id="char-name" placeholder="Ej: Uzumaki Naruto">
+                    </div>
+                    <div class="field">
+                        <label>Jugador</label>
+                        <input type="text" placeholder="Tu nombre">
+                    </div>
+                    <div class="field">
+                        <label>Nivel</label>
+                        <input type="number" id="char-level" min="1" max="20" value="1" onchange="updateAll()">
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="field">
+                        <label>Rango Shinobi</label>
+                        <select>
+                            <option value="">Selecciona...</option>
+                            <option>Academia</option>
+                            <option>Genin</option>
+                            <option>Chunin</option>
+                            <option>Tokubetsu Jonin</option>
+                            <option>Jonin</option>
+                            <option>Anbu</option>
+                            <option>Sannin</option>
+                            <option>Kage</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Especialidad (Clase)</label>
+                        <input type="text" placeholder="Ej: Ninjutsu Specialist">
+                    </div>
+                    <div class="field">
+                        <label>Alineamiento</label>
+                        <input type="text" placeholder="Ej: Caótico Bueno">
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="field">
+                        <label>Edad / Altura / Peso</label>
+                        <input type="text" placeholder="Ej: 16 / 1.66m / 52kg">
+                    </div>
+                    <div class="field">
+                        <label>Clan (Linaje)</label>
+                        <input type="text" placeholder="Ej: Uchiha, Hyuga, etc.">
+                    </div>
+                    <div class="field">
+                        <label>Trasfondo</label>
+                        <input type="text" placeholder="Ej: Huérfano de Guerra">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Apariencia</label>
+                    <textarea rows="2" placeholder="Describe la apariencia física de tu personaje..."></textarea>
+                </div>
+                <div class="field">
+                    <label>Personalidad (Rasgos, Ideales, Vínculos, Defectos)</label>
+                    <textarea rows="3" placeholder="Describe la personalidad de tu personaje..."></textarea>
+                </div>
+                <div class="field">
+                    <label>Historia / Motivaciones</label>
+                    <textarea rows="4" placeholder="Relación con su clan, aldea, señor feudal, objetivos personales..."></textarea>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <label style="font-weight:700; color:var(--text-secondary); text-transform:uppercase; font-size:0.75em; display:block; margin-bottom:8px; letter-spacing:1px;">Rasgos de Linaje</label>
+                    <ul class="trait-list">
+                        <li><input class="trait-name" type="text" placeholder="Nombre del rasgo"><input class="trait-desc" type="text" placeholder="Efecto / usos"></li>
+                        <li><input class="trait-name" type="text" placeholder="Nombre del rasgo"><input class="trait-desc" type="text" placeholder="Efecto / usos"></li>
+                        <li><input class="trait-name" type="text" placeholder="Nombre del rasgo"><input class="trait-desc" type="text" placeholder="Efecto / usos"></li>
+                        <li><input class="trait-name" type="text" placeholder="Nombre del rasgo"><input class="trait-desc" type="text" placeholder="Efecto / usos"></li>
+                    </ul>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <label style="font-weight:700; color:var(--text-secondary); text-transform:uppercase; font-size:0.75em; display:block; margin-bottom:8px; letter-spacing:1px;">Rasgos de Trasfondo (incluye dote inicial)</label>
+                    <ul class="trait-list">
+                        <li><input class="trait-name" type="text" placeholder="Nombre del rasgo"><input class="trait-desc" type="text" placeholder="Efecto / usos"></li>
+                        <li><input class="trait-name" type="text" placeholder="Nombre del rasgo"><input class="trait-desc" type="text" placeholder="Efecto / usos"></li>
+                        <li><input class="trait-name" type="text" placeholder="Nombre del rasgo"><input class="trait-desc" type="text" placeholder="Efecto / usos"></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: COMBATE Y HABILIDADES -->
+        <div class="section">
+            <div class="section-header">
+                <span class="icon">◈</span>
+                <span>2. COMBATE Y HABILIDADES</span>
+            </div>
+            <div class="section-body">
+
+                <div class="bonus-display">
+                    Bono de Competencia: <span id="bonus-comp">+2</span> | Iniciativa: <span id="init-display">+0</span> | CA Base: <span id="ca-display">10</span>
+                </div>
+
+                <!-- CARACTERÍSTICAS -->
+                <div style="margin-bottom: 20px;">
+                    <label style="font-weight:700; color:var(--text-secondary); text-transform:uppercase; font-size:0.8em; display:block; margin-bottom:12px; text-align:center; letter-spacing:2px;">Características</label>
+                    <div class="grid-6">
+                        <div class="stat-box">
+                            <div class="stat-name">FUE</div>
+                            <input class="stat-value" type="number" id="stat-fue" min="1" max="30" value="10" onchange="updateAll()">
+                            <div class="stat-mod">Mod: <input type="text" id="mod-fue" value="+0" readonly></div>
+                            <div class="stat-save"><input type="checkbox" id="save-fue" onchange="updateAll()"> Salv.</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-name">DES</div>
+                            <input class="stat-value" type="number" id="stat-des" min="1" max="30" value="10" onchange="updateAll()">
+                            <div class="stat-mod">Mod: <input type="text" id="mod-des" value="+0" readonly></div>
+                            <div class="stat-save"><input type="checkbox" id="save-des" onchange="updateAll()"> Salv.</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-name">CON</div>
+                            <input class="stat-value" type="number" id="stat-con" min="1" max="30" value="10" onchange="updateAll()">
+                            <div class="stat-mod">Mod: <input type="text" id="mod-con" value="+0" readonly></div>
+                            <div class="stat-save"><input type="checkbox" id="save-con" onchange="updateAll()"> Salv.</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-name">INT</div>
+                            <input class="stat-value" type="number" id="stat-int" min="1" max="30" value="10" onchange="updateAll()">
+                            <div class="stat-mod">Mod: <input type="text" id="mod-int" value="+0" readonly></div>
+                            <div class="stat-save"><input type="checkbox" id="save-int" onchange="updateAll()"> Salv.</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-name">SAB</div>
+                            <input class="stat-value" type="number" id="stat-sab" min="1" max="30" value="10" onchange="updateAll()">
+                            <div class="stat-mod">Mod: <input type="text" id="mod-sab" value="+0" readonly></div>
+                            <div class="stat-save"><input type="checkbox" id="save-sab" onchange="updateAll()"> Salv.</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-name">CAR</div>
+                            <input class="stat-value" type="number" id="stat-car" min="1" max="30" value="10" onchange="updateAll()">
+                            <div class="stat-mod">Mod: <input type="text" id="mod-car" value="+0" readonly></div>
+                            <div class="stat-save"><input type="checkbox" id="save-car" onchange="updateAll()"> Salv.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COMBATE Y DEFENSA -->
+                <div style="margin-bottom: 20px;">
+                    <label style="font-weight:700; color:var(--text-secondary); text-transform:uppercase; font-size:0.8em; display:block; margin-bottom:12px; text-align:center; letter-spacing:2px;">Combate y Defensa</label>
+                    <div class="grid-4">
+                        <div class="combat-box">
+                            <div class="combat-label">PG Máximos</div>
+                            <input type="number" id="pg-max" placeholder="0">
+                        </div>
+                        <div class="combat-box">
+                            <div class="combat-label">PG Actuales</div>
+                            <input type="number" id="pg-act" placeholder="0">
+                        </div>
+                        <div class="combat-box">
+                            <div class="combat-label">PG Temporales</div>
+                            <input type="number" placeholder="0">
+                        </div>
+                        <div class="combat-box">
+                            <div class="combat-label">CA</div>
+                            <input type="number" id="ca-total" value="10" readonly style="color: var(--accent-gold-light);">
+                        </div>
+                    </div>
+                    <div class="grid-4" style="margin-top: 10px;">
+                        <div class="combat-box">
+                            <div class="combat-label">Iniciativa</div>
+                            <input type="text" id="init-total" value="+0" readonly style="color: var(--accent-gold-light);">
+                        </div>
+                        <div class="combat-box">
+                            <div class="combat-label">Velocidad</div>
+                            <input type="text" placeholder="9m">
+                        </div>
+                        <div class="combat-box" style="grid-column: span 2;">
+                            <div class="combat-label">Salvaciones Competentes</div>
+                            <input type="text" placeholder="FUE, CON (según especialidad)" style="width: 100%;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHAKRA -->
+                <div class="chakra-section">
+                    <div class="chakra-label">CHAKRA</div>
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap;">
+                        <div>
+                            <div style="font-size: 0.75em; color: #7eb8da; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px;">Máximo</div>
+                            <input type="number" id="chakra-max" placeholder="0">
+                        </div>
+                        <div style="font-size: 1.3em; color: #7eb8da; font-weight: 300;">/</div>
+                        <div>
+                            <div style="font-size: 0.75em; color: #7eb8da; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px;">Actual</div>
+                            <input type="number" id="chakra-act" placeholder="0">
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px; font-size: 0.75em; color: #5a8aaa; font-style: italic;">
+                        Fórmula: (Nivel × 5 o 7) + INT + SAB
+                    </div>
+                </div>
+
+                <!-- COMPETENCIAS DE HABILIDADES -->
+                <div style="margin-top: 20px;">
+                    <label style="font-weight:700; color:var(--text-secondary); text-transform:uppercase; font-size:0.8em; display:block; margin-bottom:12px; text-align:center; letter-spacing:2px;">Competencias de Habilidades</label>
+                    <div style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 3px; overflow: hidden;">
+                        <div class="skill-row" style="background: rgba(255,255,255,0.03); font-weight: 700; color: var(--text-secondary);">
+                            <div></div>
+                            <div>Habilidad (Característica)</div>
+                            <div style="text-align:center;">Total</div>
+                            <div style="text-align:center;">Mod</div>
+                        </div>
+                        <!-- Acrobacias DES -->
+                        <div class="skill-row"><input type="checkbox" id="comp-acro" onchange="updateAll()"><div class="skill-name">Acrobacias <span class="skill-stat">(DES)</span></div><input class="skill-total readonly" type="text" id="skill-acro" value="+0" readonly><input class="skill-total" type="text" id="mod-acro" value="+0" readonly></div>
+                        <!-- Actuación CAR -->
+                        <div class="skill-row"><input type="checkbox" id="comp-actu" onchange="updateAll()"><div class="skill-name">Actuación <span class="skill-stat">(CAR)</span></div><input class="skill-total readonly" type="text" id="skill-actu" value="+0" readonly><input class="skill-total" type="text" id="mod-actu" value="+0" readonly></div>
+                        <!-- Atletismo FUE -->
+                        <div class="skill-row"><input type="checkbox" id="comp-atle" onchange="updateAll()"><div class="skill-name">Atletismo <span class="skill-stat">(FUE)</span></div><input class="skill-total readonly" type="text" id="skill-atle" value="+0" readonly><input class="skill-total" type="text" id="mod-atle" value="+0" readonly></div>
+                        <!-- Engaño CAR -->
+                        <div class="skill-row"><input type="checkbox" id="comp-enga" onchange="updateAll()"><div class="skill-name">Engaño <span class="skill-stat">(CAR)</span></div><input class="skill-total readonly" type="text" id="skill-enga" value="+0" readonly><input class="skill-total" type="text" id="mod-enga" value="+0" readonly></div>
+                        <!-- Historia Shinobi INT -->
+                        <div class="skill-row"><input type="checkbox" id="comp-hist" onchange="updateAll()"><div class="skill-name">Historia Shinobi <span class="skill-stat">(INT)</span></div><input class="skill-total readonly" type="text" id="skill-hist" value="+0" readonly><input class="skill-total" type="text" id="mod-hist" value="+0" readonly></div>
+                        <!-- Intimidación CAR -->
+                        <div class="skill-row"><input type="checkbox" id="comp-inti" onchange="updateAll()"><div class="skill-name">Intimidación <span class="skill-stat">(CAR)</span></div><input class="skill-total readonly" type="text" id="skill-inti" value="+0" readonly><input class="skill-total" type="text" id="mod-inti" value="+0" readonly></div>
+                        <!-- Investigación INT -->
+                        <div class="skill-row"><input type="checkbox" id="comp-inve" onchange="updateAll()"><div class="skill-name">Investigación <span class="skill-stat">(INT)</span></div><input class="skill-total readonly" type="text" id="skill-inve" value="+0" readonly><input class="skill-total" type="text" id="mod-inve" value="+0" readonly></div>
+                        <!-- Medicina SAB -->
+                        <div class="skill-row"><input type="checkbox" id="comp-medi" onchange="updateAll()"><div class="skill-name">Medicina <span class="skill-stat">(SAB)</span></div><input class="skill-total readonly" type="text" id="skill-medi" value="+0" readonly><input class="skill-total" type="text" id="mod-medi" value="+0" readonly></div>
+                        <!-- Mitología y Cultos INT -->
+                        <div class="skill-row"><input type="checkbox" id="comp-mito" onchange="updateAll()"><div class="skill-name">Mitología y Cultos <span class="skill-stat">(INT)</span></div><input class="skill-total readonly" type="text" id="skill-mito" value="+0" readonly><input class="skill-total" type="text" id="mod-mito" value="+0" readonly></div>
+                        <!-- Naturaleza INT -->
+                        <div class="skill-row"><input type="checkbox" id="comp-natu" onchange="updateAll()"><div class="skill-name">Naturaleza <span class="skill-stat">(INT)</span></div><input class="skill-total readonly" type="text" id="skill-natu" value="+0" readonly><input class="skill-total" type="text" id="mod-natu" value="+0" readonly></div>
+                        <!-- Ninjutsu INT -->
+                        <div class="skill-row"><input type="checkbox" id="comp-ninj" onchange="updateAll()"><div class="skill-name">Ninjutsu <span class="skill-stat">(INT)</span></div><input class="skill-total readonly" type="text" id="skill-ninj" value="+0" readonly><input class="skill-total" type="text" id="mod-ninj" value="+0" readonly></div>
+                        <!-- Percepción SAB -->
+                        <div class="skill-row"><input type="checkbox" id="comp-perc" onchange="updateAll()"><div class="skill-name">Percepción <span class="skill-stat">(SAB)</span></div><input class="skill-total readonly" type="text" id="skill-perc" value="+0" readonly><input class="skill-total" type="text" id="mod-perc" value="+0" readonly></div>
+                        <!-- Perspicacia SAB -->
+                        <div class="skill-row"><input type="checkbox" id="comp-pers" onchange="updateAll()"><div class="skill-name">Perspicacia <span class="skill-stat">(SAB)</span></div><input class="skill-total readonly" type="text" id="skill-pers" value="+0" readonly><input class="skill-total" type="text" id="mod-pers" value="+0" readonly></div>
+                        <!-- Persuasión CAR -->
+                        <div class="skill-row"><input type="checkbox" id="comp-persu" onchange="updateAll()"><div class="skill-name">Persuasión <span class="skill-stat">(CAR)</span></div><input class="skill-total readonly" type="text" id="skill-persu" value="+0" readonly><input class="skill-total" type="text" id="mod-persu" value="+0" readonly></div>
+                        <!-- Sigilo DES -->
+                        <div class="skill-row"><input type="checkbox" id="comp-sige" onchange="updateAll()"><div class="skill-name">Sigilo <span class="skill-stat">(DES)</span></div><input class="skill-total readonly" type="text" id="skill-sige" value="+0" readonly><input class="skill-total" type="text" id="mod-sige" value="+0" readonly></div>
+                        <!-- Supervivencia SAB -->
+                        <div class="skill-row"><input type="checkbox" id="comp-supe" onchange="updateAll()"><div class="skill-name">Supervivencia <span class="skill-stat">(SAB)</span></div><input class="skill-total readonly" type="text" id="skill-supe" value="+0" readonly><input class="skill-total" type="text" id="mod-supe" value="+0" readonly></div>
+                        <!-- Trato con Animales SAB -->
+                        <div class="skill-row"><input type="checkbox" id="comp-tran" onchange="updateAll()"><div class="skill-name">Trato con Animales <span class="skill-stat">(SAB)</span></div><input class="skill-total readonly" type="text" id="skill-tran" value="+0" readonly><input class="skill-total" type="text" id="mod-tran" value="+0" readonly></div>
+                    </div>
+                </div>
+
+                <!-- COMPETENCIAS ADICIONALES -->
+                <div class="grid-2" style="margin-top: 15px;">
+                    <div class="field">
+                        <label>Herramientas</label>
+                        <textarea rows="2" placeholder="Herramientas con las que eres competente..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Idiomas</label>
+                        <textarea rows="2" placeholder="Idiomas que conoces..."></textarea>
+                    </div>
+                </div>
+
+                <!-- DOTES -->
+                <div style="margin-top: 15px;">
+                    <label style="font-weight:700; color:var(--text-secondary); text-transform:uppercase; font-size:0.8em; display:block; margin-bottom:10px; letter-spacing:1px;">Dotes (Niveles 4, 8, 12, 16, 19)</label>
+                    <div style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 3px; overflow: hidden;">
+                        <div class="dote-row"><div class="dote-level">Nv. 4</div><input type="text" placeholder="Nombre de la dote – Efecto"></div>
+                        <div class="dote-row"><div class="dote-level">Nv. 8</div><input type="text" placeholder="Nombre de la dote – Efecto"></div>
+                        <div class="dote-row"><div class="dote-level">Nv. 12</div><input type="text" placeholder="Nombre de la dote – Efecto"></div>
+                        <div class="dote-row"><div class="dote-level">Nv. 16</div><input type="text" placeholder="Nombre de la dote – Efecto"></div>
+                        <div class="dote-row"><div class="dote-level">Nv. 19</div><input type="text" placeholder="Nombre de la dote – Efecto"></div>
+                    </div>
+                </div>
+
+                <!-- JUTSUS Y TÉCNICAS -->
+                <div style="margin-top: 20px;">
+                    <label style="font-weight:700; color:var(--text-secondary); text-transform:uppercase; font-size:0.8em; display:block; margin-bottom:10px; letter-spacing:1px;">Jutsus y Técnicas</label>
+                    <table class="table-jutsu">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Nombre</th>
+                                <th style="width: 10%;">Rango</th>
+                                <th style="width: 15%;">Coste Chakra</th>
+                                <th style="width: 10%;">CD</th>
+                                <th style="width: 35%;">Daño / Efecto</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><input type="text" placeholder="Ej: Katon: Gokakyu"></td><td><input type="text" placeholder="C"></td><td><input type="text" placeholder="3"></td><td><input type="text" placeholder="14"></td><td><input type="text" placeholder="3d6 fuego"></td></tr>
+                            <tr><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td></tr>
+                            <tr><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td></tr>
+                            <tr><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td></tr>
+                            <tr><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td></tr>
+                            <tr><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td></tr>
+                            <tr><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td></tr>
+                            <tr><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td><td><input type="text" placeholder=""></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: INVENTARIO -->
+        <div class="section">
+            <div class="section-header">
+                <span class="icon">◈</span>
+                <span>3. INVENTARIO</span>
+            </div>
+            <div class="section-body">
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Armas</label>
+                        <textarea rows="3" placeholder="Lista de armas equipadas..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Armadura</label>
+                        <textarea rows="3" placeholder="Tipo de armadura y bonificaciones..."></textarea>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Equipo de Trasfondo (Paquete A o B)</label>
+                        <textarea rows="2" placeholder="Objetos iniciales según trasfondo..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Ryo</label>
+                        <input type="text" placeholder="Cantidad de ryo disponible">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Objetos Generales</label>
+                    <textarea rows="4" placeholder="Pergaminos, pociones, herramientas ninja, comida, equipo de viaje, etc."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            Hoja de Personaje para Naruto RP: Shadow Legends — Guarda este archivo HTML y ábrelo en tu navegador. Los datos se mantienen mientras no recargues la página. Para imprimir, usa Ctrl+P.
+        </div>
+    </div>
+</div>
+
+<script>
+function getMod(stat) {
+    const val = parseInt(document.getElementById('stat-' + stat).value) || 10;
+    return Math.floor((val - 10) / 2);
+}
+
+function formatMod(mod) {
+    return (mod >= 0 ? '+' : '') + mod;
+}
+
+function getBonusComp() {
+    const level = parseInt(document.getElementById('char-level').value) || 1;
+    if (level >= 17) return 6;
+    if (level >= 13) return 5;
+    if (level >= 9) return 4;
+    if (level >= 5) return 3;
+    return 2;
+}
+
+function updateAll() {
+    const bc = getBonusComp();
+    document.getElementById('bonus-comp').textContent = '+' + bc;
+
+    // Update stat mods
+    const stats = ['fue','des','con','int','sab','car'];
+    const mods = {};
+    stats.forEach(s => {
+        const mod = getMod(s);
+        mods[s] = mod;
+        document.getElementById('mod-' + s).value = formatMod(mod);
+    });
+
+    // Update initiative
+    document.getElementById('init-total').value = formatMod(mods['des']);
+    document.getElementById('init-display').textContent = formatMod(mods['des']);
+
+    // Update CA (10 + DES mod)
+    const ca = 10 + mods['des'];
+    document.getElementById('ca-total').value = ca;
+    document.getElementById('ca-display').textContent = ca;
+
+    // Update skills
+    const skillMap = {
+        'acro': {stat: 'des', comp: 'comp-acro'},
+        'actu': {stat: 'car', comp: 'comp-actu'},
+        'atle': {stat: 'fue', comp: 'comp-atle'},
+        'enga': {stat: 'car', comp: 'comp-enga'},
+        'hist': {stat: 'int', comp: 'comp-hist'},
+        'inti': {stat: 'car', comp: 'comp-inti'},
+        'inve': {stat: 'int', comp: 'comp-inve'},
+        'medi': {stat: 'sab', comp: 'comp-medi'},
+        'mito': {stat: 'int', comp: 'comp-mito'},
+        'natu': {stat: 'int', comp: 'comp-natu'},
+        'ninj': {stat: 'int', comp: 'comp-ninj'},
+        'perc': {stat: 'sab', comp: 'comp-perc'},
+        'pers': {stat: 'sab', comp: 'comp-pers'},
+        'persu': {stat: 'car', comp: 'comp-persu'},
+        'sige': {stat: 'des', comp: 'comp-sige'},
+        'supe': {stat: 'sab', comp: 'comp-supe'},
+        'tran': {stat: 'sab', comp: 'comp-tran'}
+    };
+
+    for (let key in skillMap) {
+        const mod = mods[skillMap[key].stat];
+        const isComp = document.getElementById(skillMap[key].comp).checked;
+        const total = mod + (isComp ? bc : 0);
+        document.getElementById('skill-' + key).value = formatMod(total);
+        document.getElementById('mod-' + key).value = formatMod(mod);
+    }
+}
+
+// Initialize on load
+window.onload = updateAll;
+</script>
+
+</body>
+</html>
